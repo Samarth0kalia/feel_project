@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Diary</title>
+    <!-- Use a modern Google font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background overlay for readability -->
+    <div class="bg-overlay"></div>
+
+    <!-- Authentication Modal (Password Protection) -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content glass-card">
+            <h2 id="auth-title">Set Your Diary Password</h2>
+            <p id="auth-subtitle">Welcome! Please set a password to secure your diary.</p>
+            <div class="input-group">
+                <input type="password" id="password-input" placeholder="Enter password" autocomplete="new-password">
+                <!-- Hint input, only shown on first setup -->
+                <input type="text" id="password-hint" placeholder="Enter a password hint (optional)">
+            </div>
+            <p id="auth-error" class="error-text"></p>
+            <button id="auth-btn" class="primary-btn">Save Password</button>
+            <div id="auth-actions" style="display: flex; gap: 10px; margin-top: 10px; justify-content: center; flex-wrap: wrap;">
+                <button id="reset-btn" class="secondary-btn hidden" style="font-size: 12px; padding: 6px 10px;">Forgot Hint?</button>
+                <button id="change-pass-btn" class="secondary-btn hidden" style="font-size: 12px; padding: 6px 10px;">Change Password</button>
+                <button id="new-signup-btn" class="danger-btn hidden" style="font-size: 12px; padding: 6px 10px;">New Sign Up</button>
+                <button id="cancel-auth-action-btn" class="secondary-btn hidden" style="font-size: 12px; padding: 6px 10px;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Container (Hidden until logged in) -->
+    <div id="app-container" class="container hidden">
+        <!-- Navigation Bar -->
+        <nav class="navbar glass-card">
+            <div class="nav-links">
+                <button id="nav-home" class="nav-btn active">Home</button>
+                <button id="nav-about" class="nav-btn">About Me</button>
+            </div>
+        </nav>
+
+        <!-- Home Section (Diary App) -->
+        <div id="home-section">
+        <!-- Header Section -->
+        <header class="glass-card">
+            <h1>📖 My Diary</h1>
+            <div class="header-controls">
+                <button id="theme-toggle" class="icon-btn" title="Toggle Light/Dark Mode">🌙</button>
+                <button id="export-btn" class="secondary-btn" title="Download Diary as .txt">⬇️ Export</button>
+                <button id="clear-all-btn" class="danger-btn" title="Delete Everything">🗑️ Clear All</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Top Controls (Search & Add New) -->
+            <div class="top-controls">
+                <div class="search-bar glass-card">
+                    <span class="icon">🔍</span>
+                    <input type="text" id="search-input" placeholder="Search entries...">
+                </div>
+            </div>
+
+            <!-- New Entry Form -->
+            <section class="entry-form-container glass-card">
+                <h2>✍️ New Entry</h2>
+                <form id="entry-form">
+                    <!-- Hidden input to track if we are editing an existing entry -->
+                    <input type="hidden" id="edit-id">
+                    
+                    <div class="form-row">
+                        <input type="text" id="entry-title" placeholder="Title your thoughts..." required>
+                        <div class="date-time-inputs">
+                            <input type="date" id="entry-date" required>
+                            <input type="time" id="entry-time" required>
+                        </div>
+                    </div>
+
+                    <div class="mood-selector">
+                        <span>Mood:</span>
+                        <label><input type="radio" name="mood" value="😊" checked> 😊</label>
+                        <label><input type="radio" name="mood" value="😢"> 😢</label>
+                        <label><input type="radio" name="mood" value="😡"> 😡</label>
+                        <label><input type="radio" name="mood" value="😌"> 😌</label>
+                        <label><input type="radio" name="mood" value="😴"> 😴</label>
+                        <label><input type="radio" name="mood" value="🤔"> 🤔</label>
+                    </div>
+                    
+                    <div class="textarea-wrapper">
+                        <textarea id="entry-content" placeholder="Dear Diary..." rows="6" required></textarea>
+                        <div class="char-counter"><span id="char-count">0</span> chars</div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" id="save-entry-btn" class="primary-btn">Save Entry</button>
+                        <button type="button" id="cancel-edit-btn" class="secondary-btn hidden">Cancel Edit</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Entries List Display -->
+            <section class="entries-list">
+                <!-- Diary entries will be dynamically injected here by script.js -->
+                <div id="entries-container" class="grid-container"></div>
+                <div id="no-entries-msg" class="empty-state">
+                    <p>No entries found. Start writing your first diary entry!</p>
+                </div>
+            </section>
+        </main>
+        </div>
+
+        <!-- About Me Section -->
+        <div id="about-section" class="hidden">
+            <div class="profile-card glass-card">
+              <div class="profile-header">
+                <!-- Image mapping logic: fallback used if image not found -->
+                <img src="sampic.jpg" alt="Profile Picture" class="profile-img" onerror="this.src='https://ui-avatars.com/api/?name=Samarth&background=5a67d8&color=fff&size=150'">
+                <h1 class="profile-name" id="display-name">Samarth</h1>
+                <p class="profile-subtitle">CSE Student @ Chitkara University</p>
+              </div>
+
+              <div class="profile-body">
+                <div class="section">
+                  <h3>👋 Short Bio</h3>
+                  <p id="display-bio">Hi! I'm Samarth. I'm a computer science student who is passionate about building things. I'm currently learning coding and improving my skills every single day. I love exploring new technologies and building fun projects!</p>
+                </div>
+
+                <div class="section">
+                  <h3>🎯 My Goals</h3>
+                  <p id="display-goals">My main goal is to become a proficient full-stack developer. I want to build applications that solve real-world problems and eventually contribute to open-source projects.</p>
+                </div>
+
+                <div class="section">
+                  <h3>⭐ Interests</h3>
+                  <p id="display-interests">Web Development, Machine Learning, Reading Tech Blogs, and Playing Video Games.</p>
+                </div>
+              </div>
+
+              <div class="profile-actions">
+                <button id="edit-profile-btn" class="primary-btn">✏️ Edit Profile</button>
+                <button id="reset-profile-btn" class="danger-btn">🔄 Reset Defaults</button>
+              </div>
+            </div>
+        </div>
+        
+        <!-- Edit Profile Modal -->
+        <div id="edit-modal" class="modal hidden">
+            <div class="modal-content glass-card" style="text-align: left;">
+              <h2 style="text-align: center; margin-bottom: 20px;">Edit Profile</h2>
+              
+              <div class="form-group">
+                <label for="input-name" style="font-weight: 600; display: block; margin-bottom: 5px;">Name</label>
+                <input type="text" id="input-name" style="margin-bottom: 15px;">
+              </div>
+              
+              <div class="form-group">
+                <label for="input-bio" style="font-weight: 600; display: block; margin-bottom: 5px;">Short Bio</label>
+                <textarea id="input-bio" rows="4" style="margin-bottom: 15px; width: 100%;"></textarea>
+              </div>
+              
+              <div class="form-group">
+                <label for="input-goals" style="font-weight: 600; display: block; margin-bottom: 5px;">My Goals</label>
+                <textarea id="input-goals" rows="3" style="margin-bottom: 15px; width: 100%;"></textarea>
+              </div>
+              
+              <div class="form-group">
+                <label for="input-interests" style="font-weight: 600; display: block; margin-bottom: 5px;">Interests</label>
+                <textarea id="input-interests" rows="2" style="margin-bottom: 15px; width: 100%;"></textarea>
+              </div>
+              
+              <div class="form-actions" style="margin-top: 10px;">
+                <button id="cancel-profile-btn" class="secondary-btn">Cancel</button>
+                <button id="save-profile-btn" class="primary-btn">Save Changes</button>
+              </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

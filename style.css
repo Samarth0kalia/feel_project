@@ -1,0 +1,475 @@
+/* 
+   CSS Variables for Light and Dark Modes 
+   These make theming incredibly easy and keep colors consistent.
+*/
+:root {
+    /* Light Mode Variables */
+    --bg-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); /* Beautiful light beach */
+    --text-main: #2d3748;
+    --text-muted: #718096;
+    --card-bg: rgba(255, 255, 255, 0.85); /* Glassmorphism background */
+    --card-border: rgba(255, 255, 255, 0.4);
+    --primary-color: #4f46e5;
+    --primary-hover: #4338ca;
+    --danger-color: #ef4444;
+    --danger-hover: #dc2626;
+    --input-bg: rgba(255, 255, 255, 0.9);
+    --input-border: #cbd5e1;
+    --overlay-color: rgba(248, 250, 252, 0.5); /* Soft light overlay */
+    --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+[data-theme="dark"] {
+    /* Dark Mode Variables */
+    --bg-image: url('https://images.unsplash.com/photo-1531306728370-e2ebd9d7bb99?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); /* Beautiful dark space/stars */
+    --text-main: #f8fafc;
+    --text-muted: #cbd5e1;
+    --card-bg: rgba(15, 23, 42, 0.75); /* Dark glass background */
+    --card-border: rgba(255, 255, 255, 0.1);
+    --primary-color: #818cf8;
+    --primary-hover: #6366f1;
+    --input-bg: rgba(30, 41, 59, 0.8);
+    --input-border: #475569;
+    --overlay-color: rgba(15, 23, 42, 0.6); /* Darker overlay */
+    --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    color: var(--text-main);
+    background-image: var(--bg-image);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    transition: background-image 0.5s ease;
+    overflow-x: hidden;
+}
+
+/* Background overlay to ensure text is always readable over the background image */
+.bg-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--overlay-color);
+    z-index: -1;
+    backdrop-filter: blur(4px); /* Soft blur */
+    transition: background-color 0.3s ease;
+}
+
+/* Reusable Glassmorphism Card Style */
+.glass-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: all 0.3s ease;
+}
+
+/* Container limits width and centers content */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Navigation Bar Styles */
+.navbar {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    padding: 10px 24px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-btn {
+    background: transparent;
+    color: var(--text-main);
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.nav-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+}
+
+/* Header Styles */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 15px 24px;
+}
+
+.header-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* Buttons */
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.primary-btn {
+    background-color: var(--primary-color);
+    color: white;
+}
+.primary-btn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background-color: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--text-main);
+}
+.secondary-btn:hover {
+    background-color: var(--text-main);
+    color: var(--card-bg);
+}
+
+.danger-btn {
+    background-color: transparent;
+    color: var(--danger-color);
+    border: 1px solid var(--danger-color);
+}
+.danger-btn:hover {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.icon-btn {
+    background: transparent;
+    font-size: 20px;
+    padding: 8px;
+}
+.icon-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Inputs and Textareas */
+input[type="text"],
+input[type="password"],
+input[type="date"],
+input[type="time"],
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    background-color: var(--input-bg);
+    color: var(--text-main);
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--primary-color);
+}
+
+/* Modal Styles */
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.error-text {
+    color: var(--danger-color);
+    font-size: 14px;
+    min-height: 20px;
+}
+
+/* Form Styles */
+.top-controls {
+    margin-bottom: 20px;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    padding: 8px 16px;
+    gap: 10px;
+}
+.search-bar input {
+    border: none;
+    background: transparent;
+    padding: 8px 0;
+}
+.search-bar input:focus {
+    border: none;
+}
+
+.entry-form-container {
+    margin-bottom: 30px;
+}
+
+.entry-form-container h2 {
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.date-time-inputs {
+    display: flex;
+    gap: 10px;
+    min-width: 280px;
+}
+
+.mood-selector {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+    align-items: center;
+    font-size: 1.2rem;
+}
+.mood-selector label {
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.mood-selector label:hover {
+    transform: scale(1.2);
+}
+.mood-selector input[type="radio"] {
+    display: none; /* Hide the actual radio button */
+}
+/* Highlight selected mood */
+.mood-selector input[type="radio"]:checked + span {
+    /* If we used span inside label for emoji */
+}
+.mood-selector label:has(input:checked) {
+    transform: scale(1.3);
+    filter: drop-shadow(0 0 5px var(--primary-color));
+}
+
+.textarea-wrapper {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.char-counter {
+    position: absolute;
+    bottom: 10px;
+    right: 15px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+/* Entries Grid */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* Individual Diary Card */
+.diary-card {
+    display: flex;
+    flex-direction: column;
+    animation: fadeIn 0.4s ease-out;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+}
+
+.card-title-group h3 {
+    font-size: 1.2rem;
+    margin-bottom: 4px;
+}
+
+.card-meta {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.mood-badge {
+    font-size: 1.5rem;
+}
+
+.card-content {
+    flex-grow: 1;
+    margin-bottom: 15px;
+    line-height: 1.6;
+    white-space: pre-wrap; /* Preserves newlines */
+    overflow-wrap: break-word;
+}
+
+.card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    border-top: 1px solid var(--card-border);
+    padding-top: 10px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* About Me Section */
+.profile-card {
+    max-width: 650px;
+    margin: 0 auto;
+    overflow: hidden;
+    animation: fadeIn 0.6s ease-out;
+    padding: 0;
+}
+.profile-header {
+    text-align: center;
+    padding: 30px 20px 10px;
+    border-bottom: 1px solid var(--card-border);
+}
+.profile-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--card-bg);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    margin-bottom: 15px;
+    transition: transform 0.4s ease;
+}
+.profile-img:hover {
+    transform: scale(1.05) rotate(2deg);
+}
+.profile-name {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--text-main);
+}
+.profile-subtitle {
+    font-size: 14px;
+    color: var(--primary-color);
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+.profile-body {
+    padding: 20px 30px;
+}
+.profile-body .section {
+    margin-bottom: 20px;
+}
+.profile-body .section h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-main);
+}
+.profile-body .section p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    white-space: pre-wrap;
+}
+.profile-actions {
+    padding: 15px 30px 25px;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .form-row {
+        flex-direction: column;
+    }
+    .date-time-inputs {
+        width: 100%;
+    }
+    header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    .grid-container {
+        grid-template-columns: 1fr;
+    }
+}
